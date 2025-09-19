@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img\logo.ico">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/calculo.js"></script>
+    <title>Desafio 3 - Métodos Numéricos</title>
+</head>
+<body>
+    <header>
+        <h1>Propagación de Error-Problemas Planteados</h1>
+        <p>Resolución de los Problemas con Tolerancia de Error del 0.01</p>
+    </header>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>Problemas de Decaimiento Radioactivo y Enfriamiento</h2>
+            <p>Esta página resuelve dos problemas científicos aplicando propagación de error con una tolerancia de 0.01.</p>
+        </div>
+        
+        <div class="problem-container">
+            <!-- Problema 32: Decaimiento del Carbono-14 -->
+            <div class="problem">
+                <div class="problem-header">
+                    <h2>Problema 1: Decaimiento del Carbono-14</h2>
+                </div>
+                <div class="problem-content">
+                    <p>El decaimiento radioactivo del carbono-14 se utiliza para estimar la edad de material orgánico. El decaimiento se modela con la función exponencial:</p>
+                    <div class="formula">
+                        \( f(t) = f(0)e^{kt} \)
+                    </div>
+                    <p>El carbono-14 tiene una vida media de aproximadamente 5,730 años. Una muestra tomada de las antiguas huellas de Acahualinea en Nicaragua muestra que el 77.45% del carbono-14 inicial (t = 0) está presente.</p>
+                    
+                    <div class="input-group">
+                        <label for="halfLife">Vida media (años):</label>
+                        <input type="number" id="halfLife" value="5730" step="1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="remainingFraction">Fracción restante (%):</label>
+                        <input type="number" id="remainingFraction" value="77.45" step="0.01">
+                    </div>
+                    
+                    <button onclick="solveDecayProblem()">Calcular Edad Estimada</button>
+                    <div class="result" id="decayResult" style="display: none;">
+                        <!-- Results will be inserted here -->
+                    </div>
+                    
+                    <div class="error-info" id="decayErrorInfo" style="display: none;">
+                        <!-- Error info will be inserted here -->
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="decayChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Problema 36: Ley de Enfriamiento de Newton -->
+            <div class="problem">
+                <div class="problem-header">
+                    <h2>Problema 2: Ley de Enfriamiento de Newton</h2>
+                </div>
+                <div class="problem-content">
+                    <p>La ley de enfriamiento de Newton da la temperatura de un objeto en el tiempo t:</p>
+                    <div class="formula">
+                        \( T(t) = T_s + (T_0 - T_s)e^{-kt} \)
+                    </div>
+                    <p>Un oficial de policía llega a la escena de un crimen en una habitación de hotel a las 9:18 PM, donde encuentra un cuerpo sin vida. Inmediatamente mide la temperatura del cuerpo y encuentra que es 79.5°F. Exactamente una hora después mide la temperatura nuevamente y encuentra que es 78.0°F. Determine la hora de la muerte, asumiendo que la temperatura corporal de la víctima era normal (98.6°F) antes de la muerte y que la temperatura de la habitación era constante a 69°F.</p>
+                    
+                    <div class="input-group">
+                        <label for="initialTemp">Temperatura inicial del cuerpo (°F):</label>
+                        <input type="number" id="initialTemp" value="98.6" step="0.1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="roomTemp">Temperatura ambiente (°F):</label>
+                        <input type="number" id="roomTemp" value="69" step="0.1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="firstTemp">Primera medición (°F):</label>
+                        <input type="number" id="firstTemp" value="79.5" step="0.1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="secondTemp">Segunda medición (°F):</label>
+                        <input type="number" id="secondTemp" value="78.0" step="0.1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="timeBetween">Tiempo entre mediciones (minutos):</label>
+                        <input type="number" id="timeBetween" value="60" step="1">
+                    </div>
+                    
+                    <button onclick="solveCoolingProblem()">Determinar Hora de Muerte</button>
+                    <div class="result" id="coolingResult" style="display: none;">
+                        <!-- Results will be inserted here -->
+                    </div>
+                    
+                    <div class="error-info" id="coolingErrorInfo" style="display: none;">
+                        <!-- Error info will be inserted here -->
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="coolingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025-Todos los Derechos Reservados-UMSA-Informática-Métodos Numéricos</p>
+    </footer>
+</body>
+</html>
